@@ -1093,6 +1093,10 @@ pub const ALL: &[Test] = &[
         settings_controls_fit_a_narrow_settings_list,
     ),
     Test::headless_only(
+        "editor_wheel_scroll_offset_matches_gutter",
+        crate::editor_wheel::editor_wheel_scroll_offset_matches_gutter,
+    ),
+    Test::headless_only(
         "the_wheel_scrolls_as_far_over_the_gutter_as_over_the_text",
         the_wheel_scrolls_as_far_over_the_gutter_as_over_the_text,
     ),

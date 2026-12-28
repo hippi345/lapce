@@ -2401,6 +2401,10 @@ fn editor_content(
             .on_event_stop(listener::PointerLeave, move |_, _| {
                 e_data.get_untracked().pointer_leave();
             })
+            .on_event(listener::PointerWheel, {
+                let ed = editor.clone();
+                move |cx, _| crate::pointer::wheel_to_text(cx, &ed)
+            })
     })
     .on_event_stop(floem::event::listener::VisualChanged, move |_, e| {
         let point = e.visual_window_origin();

@@ -156,6 +156,15 @@ impl HeadlessLapce {
 
 /// Raises one floem disposed-reader diagnostic if [`RAISE_DIAGNOSTIC_VAR`] is set: an effect
 /// reads a signal whose scope is then disposed.
+/// Whether `editor_content` forwards wheel events with [`crate::pointer::wheel_to_text`].
+#[cfg(feature = "test-support")]
+pub fn editor_content_routes_wheel_to_text() -> bool {
+    const VIEW: &str = include_str!("editor/view.rs");
+    VIEW.contains(
+        "let ed = editor.clone();\n                move |cx, _| crate::pointer::wheel_to_text(cx, &ed)",
+    )
+}
+
 pub(crate) fn raise_diagnostic_if_asked() {
     if std::env::var_os(RAISE_DIAGNOSTIC_VAR).is_none() {
         return;

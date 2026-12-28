@@ -13,6 +13,7 @@ mod caret;
 mod closing_tabs;
 mod commit_box;
 mod diff;
+mod editor_wheel;
 mod drag_selection;
 mod driver;
 mod edit_menu;
